@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>default</LangVersion>
+    <UserSecretsId>read-list-api</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

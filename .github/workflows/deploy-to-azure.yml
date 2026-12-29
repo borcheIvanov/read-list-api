@@ -18,7 +18,7 @@ jobs:
           dotnet-version: '11.0.x'
 
       - name: Build with dotnet
-        run: dotnet build --configuration Release
+        run: dotnet build Api/Api.csproj --configuration Release
         
       - name: App Settings Variable Substitution
         uses: microsoft/variable-substitution@v1
