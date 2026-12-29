@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Api", "Api\Api.csproj", "{4
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "Tests\Tests.csproj", "{2EBC6BAE-94D2-428B-90DC-DA7D157649BB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppHost", "AppHost\AppHost.csproj", "{58427163-0427-4CA5-A1CA-9F7B7B3E66D1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{2EBC6BAE-94D2-428B-90DC-DA7D157649BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2EBC6BAE-94D2-428B-90DC-DA7D157649BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2EBC6BAE-94D2-428B-90DC-DA7D157649BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{58427163-0427-4CA5-A1CA-9F7B7B3E66D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58427163-0427-4CA5-A1CA-9F7B7B3E66D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58427163-0427-4CA5-A1CA-9F7B7B3E66D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58427163-0427-4CA5-A1CA-9F7B7B3E66D1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

@@ -36,8 +36,18 @@ app.Run();
 
 static async Task<Container> InitializeCosmosClientInstanceAsync(IConfiguration configuration)
 {
-    var client = new CosmosClient(configuration.GetValue<string>("CosmosDB:Account"),
-        configuration.GetValue<string>("CosmosDB:Key"));
+    // The Aspire AppHost supplies this connection string when it runs the local emulator.
+    var emulatorConnectionString = configuration.GetConnectionString("cosmos-emulator");
+
+    // The emulator only supports gateway mode and is reachable at a single endpoint.
+    var client = emulatorConnectionString is not null
+        ? new CosmosClient(emulatorConnectionString, new CosmosClientOptions
+        {
+            ConnectionMode = ConnectionMode.Gateway,
+            LimitToEndpoint = true
+        })
+        : new CosmosClient(configuration.GetValue<string>("CosmosDB:Account"),
+            configuration.GetValue<string>("CosmosDB:Key"));
 
     var dbName = configuration.GetValue<string>("CosmosDB:DatabaseName");
     var containerName = configuration.GetValue<string>("CosmosDB:ContainerName");
