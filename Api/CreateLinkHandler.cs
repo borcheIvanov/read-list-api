@@ -3,45 +3,48 @@ using MediatR;
 
 namespace Api;
 
-public class CreateLinkHandler(IRepository repository) : IRequestHandler<CreateLinkCommand>
+public class CreateLinkHandler(
+	IRepository repository,
+	IContentScraper scraper,
+	ILogger<CreateLinkHandler> logger) : IRequestHandler<CreateLinkCommand>
 {
-	public IContentScraper Scraper = new ContentScraper();
-
 	public async Task Handle(CreateLinkCommand request, CancellationToken cancellationToken)
 	{
+		var page = await scraper.GetPage(request.Link, cancellationToken);
 		var link = new Link {
 			Id = request.Id,
 			UserId = request.UserId,
-			Title = GetTitle(request.Link),
-			Address = request.Link.AbsoluteUri
+			Title = GetTitle(page) ?? request.Link.AbsoluteUri,
+			Address = request.Link.AbsoluteUri,
+			Content = GetContent(page)
 		};
 		await repository.Create(link, cancellationToken);
 	}
 
-	public string GetTitle(Uri requestLink)
+	private static string? GetTitle(ScrapedPage? page)
 	{
-		var htmlContent = Scraper.GetContent(requestLink);
+		if (page is null)
+			return null;
+
 		var htmlDocument = new HtmlDocument();
-		htmlDocument.LoadHtml(htmlContent);
-		var titleNode = htmlDocument.DocumentNode.SelectSingleNode("//head/title");
-
-		var title = titleNode?.InnerText ?? requestLink.AbsoluteUri;
-		return title;
+		htmlDocument.LoadHtml(page.Html);
+		return htmlDocument.DocumentNode.SelectSingleNode("//head/title")?.InnerText;
 	}
-}
 
-public interface IContentScraper
-{
-	string GetContent(Uri uri);
-}
-
-public class ContentScraper : IContentScraper
-{
-	public string GetContent(Uri uri)
+	private string? GetContent(ScrapedPage? page)
 	{
-		var web = new HtmlWeb();
-		var doc = web.Load(uri.AbsoluteUri);
-		
-		return doc.DocumentNode.OuterHtml;
+		if (page is null)
+			return null;
+
+		try
+		{
+			return ArticleExtractor.Extract(page);
+		}
+		catch (Exception ex)
+		{
+			// The link is still worth saving without its content.
+			logger.LogWarning(ex, "Could not extract the content of {Uri}", page.Address);
+			return null;
+		}
 	}
 }

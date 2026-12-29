@@ -11,6 +11,9 @@ builder.Services.AddMediatR(cfg => {
 builder.Services.AddSingleton<IRepository>(
     new Repository(await InitializeCosmosClientInstanceAsync(builder.Configuration)));
 
+builder.Services.AddHttpClient<IContentScraper, ContentScraper>(ContentScraper.Configure)
+    .ConfigurePrimaryHttpMessageHandler(ContentScraper.CreateHandler);
+
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();

@@ -11,7 +11,8 @@ public class Repository(Container container) : IRepository
     public async Task<IEnumerable<Link>> GetLinks(string userId, CancellationToken ct)
     {
         var query = _container.GetItemQueryIterator<Link>(
-            new QueryDefinition("SELECT * FROM l " +
+            // Leaves out the content, which would make the list very large.
+            new QueryDefinition("SELECT l.id, l.address, l.title, l.is_read, l.is_archived, l.user_id FROM l " +
                                 "WHERE l.is_archived = @p1")
                 .WithParameter("@p1", false)
         );
