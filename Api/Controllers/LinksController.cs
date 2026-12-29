@@ -22,12 +22,20 @@ public class LinksController: ControllerBase
 		return Ok(result);
 	}
 
+	[HttpGet("{id:guid}")]
+	public async Task<IActionResult> GetLink(Guid id, CancellationToken cancellationToken)
+	{
+		var query = new GetLinkQuery(id.ToString(), "newUser");
+		var result = await _sender.Send(query, cancellationToken);
+		return result is null ? NotFound() : Ok(result);
+	}
+
 	[HttpPost]
-	public IActionResult CreateLink([FromBody]CreateLinkRequest cl, CancellationToken cancellationToken)
+	public async Task<IActionResult> CreateLink([FromBody]CreateLinkRequest cl, CancellationToken cancellationToken)
 	{
 		var id = Guid.NewGuid().ToString();
 		var command = new CreateLinkCommand(id, new Uri(cl.Link), "newUser");
-		_sender.Send(command, cancellationToken);
+		await _sender.Send(command, cancellationToken);
 		return Ok();
 	}
 	
